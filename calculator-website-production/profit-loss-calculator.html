@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profit/Loss Calculator – Online Business Calculator</title>
+    <meta name="description" content="Free online profit and loss calculator. Find profit, loss, and percentage instantly with step-by-step explanations.">
+    <meta name="keywords" content="profit calculator, loss calculator, profit loss calculator, business calculator, profit percentage">
+    <meta name="author" content="Calculator Tools">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="">
+    <meta property="og:title" content="Profit/Loss Calculator – Online Business Calculator">
+    <meta property="og:description" content="Free online profit and loss calculator. Find profit, loss, and percentage instantly with step-by-step explanations.">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Profit/Loss Calculator – Online Business Calculator">
+    <meta property="twitter:description" content="Free online profit and loss calculator. Find profit, loss, and percentage instantly with step-by-step explanations.">
+    
+    <!-- Schema.org markup for calculators -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Profit/Loss Calculator",
+        "description": "Free online profit and loss calculator for business calculations",
+        "url": "",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23059669' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='12' y1='1' x2='12' y2='23'/%3E%3Cpath d='M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'/%3E%3C/svg%3E">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Configure Tailwind for dark mode -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300 min-h-screen">
+    <!-- Header -->
+    <header class="py-6 px-4">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-6">
+                <div>
+                    <h1 class="text-2xl font-bold text-primary-600 dark:text-primary-400">
+                        💰 Profit/Loss Calculator
+                    </h1>
+                </div>
+                <nav class="hidden md:flex space-x-4">
+                    <a href="index.html" class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200">
+                        Percentage Calculator
+                    </a>
+                    <a href="gst-calculator.html" class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200">
+                        GST Calculator
+                    </a>
+                    <a href="profit-loss-calculator.html" class="text-primary-600 dark:text-primary-400 font-medium">
+                        Profit/Loss Calculator
+                    </a>
+                </nav>
+            </div>
+            <button
+                id="theme-toggle"
+                class="p-2 rounded-lg bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition-all duration-200 border border-gray-200 dark:border-gray-700"
+                aria-label="Toggle dark mode"
+            >
+                <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                </svg>
+                <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <nav class="md:hidden mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+            <div class="flex flex-wrap gap-4">
+                <a href="index.html" class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200 text-sm">
+                    Percentage Calculator
+                </a>
+                <a href="gst-calculator.html" class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200 text-sm">
+                    GST Calculator
+                </a>
+                <a href="profit-loss-calculator.html" class="text-primary-600 dark:text-primary-400 font-medium text-sm">
+                    Profit/Loss Calculator
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-4 py-8">
+        <div class="max-w-4xl mx-auto">
+            <!-- Hero Section -->
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4 bg-gradient-to-r from-primary-600 to-emerald-600 bg-clip-text text-transparent">
+                    Profit/Loss Calculator
+                </h2>
+                <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                    Easily calculate profit, loss, and percentages in real time with detailed breakdowns for your business needs.
+                </p>
+            </div>
+
+            <!-- Calculator Card -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 mb-8 border border-gray-200 dark:border-gray-700">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label for="cost-price" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            Cost Price (CP) - ₹
+                        </label>
+                        <input
+                            type="number"
+                            id="cost-price"
+                            class="pl-input w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
+                            placeholder="Enter cost price (e.g., 1000)"
+                            step="0.01"
+                            min="0"
+                        >
+                    </div>
+                    <div>
+                        <label for="selling-price" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            Selling Price (SP) - ₹
+                        </label>
+                        <input
+                            type="number"
+                            id="selling-price"
+                            class="pl-input w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
+                            placeholder="Enter selling price (e.g., 1200)"
+                            step="0.01"
+                            min="0"
+                        >
+                    </div>
+                </div>
+                
+                <!-- Formula Display -->
+                <div class="text-center mb-6 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">
+                        <strong>Formulas:</strong>
+                    </p>
+                    <div class="space-y-1 text-xs">
+                        <div class="font-mono bg-white dark:bg-gray-800 px-3 py-1 rounded border inline-block mr-2 mb-1">
+                            Profit = SP - CP (when SP > CP)
+                        </div>
+                        <div class="font-mono bg-white dark:bg-gray-800 px-3 py-1 rounded border inline-block mr-2 mb-1">
+                            Loss = CP - SP (when CP > SP)
+                        </div>
+                        <div class="font-mono bg-white dark:bg-gray-800 px-3 py-1 rounded border inline-block mb-1">
+                            Percentage = (Amount / CP) × 100
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 mb-6">
+                    <button
+                        id="pl-calculate-btn"
+                        class="flex-1 bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 shadow-md hover:shadow-lg"
+                    >
+                        Calculate Profit/Loss
+                    </button>
+                    <button
+                        id="pl-clear-btn"
+                        class="flex-1 bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-semibold py-3 px-6 rounded-lg transition-colors duration-200 shadow-md hover:shadow-lg"
+                    >
+                        Clear
+                    </button>
+                </div>
+
+                <!-- Result Display -->
+                <div id="pl-result-container" class="hidden">
+                    <div class="border rounded-lg p-6 mb-4" id="result-card">
+                        <div class="text-center mb-4">
+                            <div id="result-status" class="text-2xl font-bold mb-2"></div>
+                            <div id="result-amount" class="text-3xl font-bold mb-2"></div>
+                            <div id="result-percentage" class="text-xl"></div>
+                        </div>
+                        
+                        <div class="border-t pt-4">
+                            <h4 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Step-by-step Calculation:</h4>
+                            <div id="pl-calculation-steps" class="text-sm text-gray-600 dark:text-gray-400 space-y-1"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error Display -->
+                <div id="pl-error-container" class="hidden">
+                    <div class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 text-red-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span id="pl-error-message" class="text-red-700 dark:text-red-300 font-medium"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Examples -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-700">
+                    <h4 class="text-lg font-semibold mb-2 text-green-600 dark:text-green-400">Profit Example</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                        CP: ₹1000, SP: ₹1200
+                    </p>
+                    <p class="text-sm text-green-600 dark:text-green-400">
+                        Profit: ₹200 (20%)
+                    </p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-700">
+                    <h4 class="text-lg font-semibold mb-2 text-red-600 dark:text-red-400">Loss Example</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                        CP: ₹1000, SP: ₹800
+                    </p>
+                    <p class="text-sm text-red-600 dark:text-red-400">
+                        Loss: ₹200 (20%)
+                    </p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-700">
+                    <h4 class="text-lg font-semibold mb-2 text-gray-600 dark:text-gray-400">Break-even</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                        CP: ₹1000, SP: ₹1000
+                    </p>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">
+                        No Profit, No Loss (0%)
+                    </p>
+                </div>
+            </div>
+
+            <!-- Quick Tips -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 border border-gray-200 dark:border-gray-700">
+                <h3 class="text-lg font-semibold mb-4 text-gray-900 dark:text-gray-100">💡 Business Tips</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600 dark:text-gray-400">
+                    <div class="flex items-start">
+                        <span class="text-primary-500 mr-2">•</span>
+                        <span><strong>Profit:</strong> When selling price is higher than cost price</span>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-primary-500 mr-2">•</span>
+                        <span><strong>Loss:</strong> When cost price is higher than selling price</span>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-primary-500 mr-2">•</span>
+                        <span>Results are calculated automatically as you type</span>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-primary-500 mr-2">•</span>
+                        <span>Use keyboard shortcuts: Enter to calculate, Escape to clear</span>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-primary-500 mr-2">•</span>
+                        <span>Percentages help compare profitability across products</span>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-primary-500 mr-2">•</span>
+                        <span>All calculations are performed client-side for privacy</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-6 px-4 border-t border-gray-200 dark:border-gray-700 mt-12">
+        <div class="max-w-4xl mx-auto text-center text-sm text-gray-600 dark:text-gray-400">
+            <p>&copy; 2025 Calculator Tools. Made for easy business calculations.</p>
+            <p class="mt-2">
+                <a href="index.html" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Percentage Calculator</a> | 
+                <a href="gst-calculator.html" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">GST Calculator</a> |
+                <a href="profit-loss-calculator.html" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Profit/Loss Calculator</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="profit-loss-calculator.js"></script>
+</body>
+</html>
